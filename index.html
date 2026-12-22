@@ -492,6 +492,7 @@ function push(){if(!SY||!DB)return;clearTimeout(ST);ST=setTimeout(function(){DB.
   document.getElementById("bke").onclick=function(){tx.value=JSON.stringify(S);tx.focus();tx.select();try{navigator.clipboard.writeText(tx.value).catch(function(){})}catch(e){}};
   document.getElementById("bki").onclick=function(){try{var R=JSON.parse(tx.value);if(!R||!R.plan||!R.lg)throw 0;S=R;S.d=S.d||{};S.cur=0;D=S.plan;roll();S.ts=Date.now();acol(0);save();render();tx.value="Importado."}catch(e){tx.value="Texto inválido."}}})();
 acol(S.cur);render();center();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
 </body>
